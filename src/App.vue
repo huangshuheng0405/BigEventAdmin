@@ -8,12 +8,27 @@ const goList = () => {
   console.log(route, router)
   router.push('/list')
 }
+
+import { useUserStore } from './stores/index'
+const userStore = useUserStore()
 </script>
 
 <template>
+  <router-view></router-view>
+  <hr />
+  <hr />
+  <hr />
+  <hr />
+
   <div>app</div>
-  <button @click="$router.push('/home')">home</button>
-  <button @click="goList">list</button>
+  <el-button @click="$router.push('/home')">home</el-button>
+  <el-button @click="goList">list</el-button>
+  <el-button type="primary">Primary</el-button>
+  <el-button type="success">Success</el-button>
+
+  <p>{{ userStore.token }}</p>
+  <el-button @click="userStore.setToken('huangsh')">login</el-button>
+  <el-button @click="userStore.removeToken">logout</el-button>
 </template>
 
 <style scoped></style>
