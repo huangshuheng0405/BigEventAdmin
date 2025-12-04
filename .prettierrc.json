@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/prettierrc",
   "semi": false,
   "singleQuote": true,
-  "printWidth": 100,
-  "trailingComma": "none", 
-  "endOfLine": "auto" 
+  "printWidth": 180,
+  "trailingComma": "none",
+  "endOfLine": "auto"
 }

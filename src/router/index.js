@@ -1,9 +1,10 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import { useUserStore } from '@/stores'
 
 // import.meta.env.BASE_URL 就是vite.config.js 的base
 // hash模式带#号
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/login',
@@ -40,4 +41,14 @@ const router = createRouter({
   ]
 })
 
+// undefined / true 直接放行
+// false 拦回from的地址页面
+// 具体路径 或 路径对象 拦截到对应的地址
+// 没有token拦截到登录界面
+router.beforeEach((to) => {
+  const userStore = useUserStore()
+  if (!userStore.token && to.path !== '/login') {
+    return 'login'
+  }
+})
 export default router

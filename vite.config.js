@@ -20,7 +20,7 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()]
     })
   ],
-  base: '/',
+  base: './',  // 使用相对路径，支持直接打开 HTML 文件
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
